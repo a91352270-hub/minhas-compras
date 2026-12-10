@@ -1,11 +1,14 @@
-const CACHE = "minhas-compras-v1";
+
+const CACHE = "minhas-compras-v2";
 
 const ARQUIVOS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./css/style.css",
+  "./js/app.js"
 ];
 
 // Instalação: guarda os arquivos principais
@@ -16,19 +19,27 @@ self.addEventListener("install", (evento) => {
   self.skipWaiting();
 });
 
-// Ativação: apaga caches de versões antigas
+// Ativação: remove caches antigos
 self.addEventListener("activate", (evento) => {
   evento.waitUntil(
     caches.keys().then((nomes) =>
-      Promise.all(nomes.filter((n) => n !== CACHE).map((n) => caches.delete(n)))
+      Promise.all(
+        nomes
+          .filter((nome) => nome !== CACHE)
+          .map((nome) => caches.delete(nome))
+      )
     ).then(() => self.clients.claim())
   );
 });
 
-// Requisições: internet primeiro, cópia guardada se estiver offline
+// Requisições: internet primeiro, cache se estiver offline
 self.addEventListener("fetch", (evento) => {
   const req = evento.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+
+  if (
+    req.method !== "GET" ||
+    new URL(req.url).origin !== location.origin
+  ) return;
 
   evento.respondWith(
     fetch(req)
