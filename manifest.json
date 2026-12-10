@@ -1,36 +1,45 @@
+
 {
-  "id": "./",
+  "id": "/minhas-compras/",
   "name": "Minhas Compras",
   "short_name": "Compras",
-  "description": "Lista de compras com cálculo automático de subtotais e total.",
+  "description": "Lista de compras com cálculo automático de subtotais, total e orçamento.",
   "lang": "pt-BR",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/minhas-compras/",
+  "scope": "/minhas-compras/",
   "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
   "orientation": "portrait",
   "background_color": "#f3f4f6",
   "theme_color": "#16a34a",
+  "categories": [
+    "shopping",
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/minhas-compras/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/minhas-compras/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png",
+      "src": "/minhas-compras/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "/minhas-compras/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
