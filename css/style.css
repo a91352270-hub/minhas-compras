@@ -1,0 +1,280 @@
+/* ==========================================================
+   Minhas Compras — style.css
+   Organização:
+   1. Variáveis (tema claro e escuro)
+   2. Base
+   3. Topo (total e orçamento)
+   4. Formulários e botões
+   5. Lista de produtos
+   6. Ações da lista
+   ========================================================== */
+
+/* ---------- 1. VARIÁVEIS ---------- */
+:root {
+  --verde: #16a34a;
+  --verde-escuro: #15803d;
+  --laranja: #d97706;
+  --vermelho: #dc2626;
+
+  --fundo: #f3f4f6;
+  --card: #ffffff;
+  --campo: #ffffff;
+  --texto: #111827;
+  --suave: #6b7280;
+  --borda: #e5e7eb;
+  --sombra: 0 1px 4px rgba(0, 0, 0, .08);
+
+  --subtotal: #15803d;
+  --editar-fundo: #dcfce7;
+  --editar-ativo: #bbf7d0;
+  --excluir-fundo: #fee2e2;
+  --excluir-ativo: #fecaca;
+  --excluir-texto: #dc2626;
+  --sec-ativo: #d1d5db;
+
+  color-scheme: light dark;
+}
+
+/* Tema escuro automático (segue a configuração do Android) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0f172a;
+    --card: #1e293b;
+    --campo: #0f172a;
+    --texto: #f1f5f9;
+    --suave: #94a3b8;
+    --borda: #334155;
+    --sombra: 0 1px 4px rgba(0, 0, 0, .4);
+
+    --subtotal: #4ade80;
+    --editar-fundo: #14532d;
+    --editar-ativo: #166534;
+    --excluir-fundo: #7f1d1d;
+    --excluir-ativo: #991b1b;
+    --excluir-texto: #fca5a5;
+    --sec-ativo: #475569;
+  }
+}
+
+/* ---------- 2. BASE ---------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- 3. TOPO ---------- */
+header {
+  background: var(--verde);
+  color: #fff;
+  padding: 16px 16px 22px;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  border-radius: 0 0 24px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  transition: background .3s;
+}
+header.estado-alerta   { background: var(--laranja); }
+header.estado-estourou { background: var(--vermelho); }
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; opacity: .95; }
+
+.btn-instalar {
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 40px;
+  font-size: .9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-instalar:active { background: rgba(255, 255, 255, .35); }
+
+.total-label { font-size: .9rem; opacity: .9; }
+.total-valor { font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.orcamento-info { margin-top: 6px; font-size: .95rem; font-weight: 600; }
+
+.barra {
+  height: 10px;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra-preench {
+  height: 100%;
+  width: 0;
+  background: #fff;
+  border-radius: 999px;
+  transition: width .3s;
+}
+.percentual { margin-top: 6px; font-size: .85rem; opacity: .95; }
+
+/* ---------- 4. FORMULÁRIOS E BOTÕES ---------- */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--sombra);
+  margin-bottom: 20px;
+}
+form.card { display: grid; gap: 12px; }
+
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.linha-orcamento { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .85rem;
+  color: var(--suave);
+}
+
+input {
+  width: 100%;
+  font-size: 1.1rem; /* 16px ou mais evita o zoom automático no celular */
+  font-family: inherit;
+  padding: 14px;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--campo);
+  color: var(--texto);
+}
+input:focus { outline: none; border-color: var(--verde); }
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: inherit;
+  min-height: 56px;
+  cursor: pointer;
+}
+.btn-primario { background: var(--verde); color: #fff; }
+.btn-primario:active { background: var(--verde-escuro); }
+.btn-sec { background: var(--borda); color: var(--texto); }
+.btn-sec:active { background: var(--sec-ativo); }
+.btn-perigo { background: var(--excluir-fundo); color: var(--excluir-texto); }
+.btn-perigo:active { background: var(--excluir-ativo); }
+.btn-orcamento { padding: 0 24px; }
+
+button:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+
+/* ---------- 5. LISTA DE PRODUTOS ---------- */
+.resumo {
+  margin: 0 4px 10px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+#lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 52px 1fr 48px;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--sombra);
+}
+.item.editando { display: block; }
+
+/* Formulário de edição dentro do cartão */
+.editar { display: grid; gap: 12px; }
+
+.btn-check {
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--verde);
+  border-radius: 14px;
+  background: var(--card);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item.comprado .btn-check { background: var(--verde); }
+
+.acoes { display: flex; flex-direction: column; gap: 8px; }
+.btn-edit,
+.btn-del {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-edit { background: var(--editar-fundo); }
+.btn-edit:active { background: var(--editar-ativo); }
+.btn-del { background: var(--excluir-fundo); color: var(--excluir-texto); }
+.btn-del:active { background: var(--excluir-ativo); }
+
+.info { min-width: 0; }
+.nome { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+.detalhe { margin-top: 2px; font-size: .9rem; color: var(--suave); }
+.subtotal { margin-top: 2px; font-weight: 700; color: var(--subtotal); }
+
+.item.comprado .nome,
+.item.comprado .subtotal { text-decoration: line-through; opacity: .5; }
+.item.comprado .detalhe { opacity: .5; }
+
+.vazio {
+  text-align: center;
+  color: var(--suave);
+  padding: 32px 16px;
+}
+
+/* ---------- 6. AÇÕES DA LISTA ---------- */
+.acoes-lista {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  header, .barra-preench { transition: none; }
+}
