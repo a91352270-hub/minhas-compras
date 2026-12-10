@@ -8,9 +8,6 @@
   "start_url": "/minhas-compras/",
   "scope": "/minhas-compras/",
   "display": "standalone",
-  "display_override": [
-    "standalone"
-  ],
   "orientation": "portrait",
   "background_color": "#f3f4f6",
   "theme_color": "#16a34a",
@@ -43,6 +40,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/minhas-compras/Screenshot_20261210-140556.Chrome.png",
+      "sizes": "1080x2400",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela inicial do Minhas Compras"
+    },
+    {
+      "src": "/minhas-compras/Screenshot_20261210-140601.Chrome.png",
+      "sizes": "1080x2400",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Lista de produtos"
+    },
+    {
+      "src": "/minhas-compras/Screenshot_20261210-140738.Chrome.png",
+      "sizes": "1080x2400",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Controle de orçamento"
+    },
+    {
+      "src": "/minhas-compras/Screenshot_20261210-140742.Chrome.png",
+      "sizes": "1080x2400",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Resumo das compras"
     }
   ]
 }
